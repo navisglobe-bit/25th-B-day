@@ -95,7 +95,7 @@ const captions=[
 const message="From a little boy to a strong young man, may your life be full of happiness, good health & success.";
 const $=id=>document.getElementById(id);
 captions.forEach((c,i)=>{
-  $("photos").insertAdjacentHTML("beforeend",`<figure tabindex="0"><img src="photos/${i+1}.jpeg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`);
+  $("photos").insertAdjacentHTML("beforeend",`<figure tabindex="0"><img src="${i+1}.jpeg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`);
 });
 const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.15});
 document.querySelectorAll("figure").forEach(f=>{seen.observe(f);f.onclick=()=>burst(innerWidth/2,innerHeight/2,50)});
