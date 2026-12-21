@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Happy 25th Birthday, Son</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;700&family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120a35;--ink:#f3f0ff;--cyan:#4ee6ff;--pink:#ff5fc8;--gold:#ffd166}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% 0,#33186e,var(--bg) 60%) fixed var(--bg);color:var(--ink);font:300 1.1rem/1.6 Outfit,sans-serif;text-align:center;overflow-x:hidden}
+body.locked{overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+h1,h2{font-family:Unbounded,sans-serif;line-height:1.2}
+button{font:500 1.1rem Outfit,sans-serif;color:var(--bg);background:linear-gradient(90deg,var(--cyan),var(--pink));border:0;border-radius:99px;padding:14px 32px;cursor:pointer;box-shadow:0 0 30px #ff5fc888}
+button:focus-visible,figure:focus-visible{outline:3px solid var(--gold)}
+#gate{position:fixed;inset:0;background:var(--bg);z-index:4;display:grid;place-content:center;gap:32px;justify-items:center;padding:24px;transition:opacity .8s,visibility .8s}
+#gate.off{opacity:0;visibility:hidden}
+section{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;padding:60px 20px}
+.age{font:700 clamp(8rem,38vw,20rem)/1 Unbounded,sans-serif;color:transparent;-webkit-text-stroke:2px var(--cyan);filter:drop-shadow(0 0 24px var(--cyan));animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{-webkit-text-stroke-color:var(--pink);filter:drop-shadow(0 0 40px var(--pink))}}
+h1{font-size:clamp(1.5rem,6vw,3rem)}
+#msg{max-width:34ch;min-height:7em;font-size:1.35rem}
+.photos{max-width:760px;margin:auto;padding:20px}
+figure{margin:0 auto 90px;width:min(100%,440px);cursor:pointer;opacity:0;transform:perspective(900px) rotateY(-25deg) translateY(50px);transition:1s}
+figure:nth-child(even){transform:perspective(900px) rotateY(25deg) translateY(50px)}
+figure.in{opacity:1;transform:none}
+figure img{display:block;width:100%;border-radius:18px;border:1px solid #4ee6ff99;box-shadow:0 0 40px #4ee6ff44}
+figcaption{padding-top:16px}
+#cake{width:min(100%,420px);overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:f .18s infinite alternate}
+@keyframes f{to{transform:scale(.85,1.15) skewX(5deg)}}
+.lit{transition:opacity .25s}.out .lit{opacity:0}
+.smoke{opacity:0;fill:none;stroke:#ddd;stroke-width:3;stroke-linecap:round;filter:blur(2px)}
+.out .smoke{animation:smoke 2.5s ease-out forwards}
+@keyframes smoke{20%{opacity:.8}to{opacity:0;transform:translate(8px,-50px)}}
+#piece{transition:transform 1.2s ease-out}.cut #piece{transform:translate(6px,42px)}
+#hole,.side{opacity:0}.cut #hole,.cut .side{opacity:1}
+#knife{opacity:0}#knife.go{animation:chop 2.2s ease-in-out forwards}
+@keyframes chop{0%{opacity:1;transform:translate(135px,-90px)}35%{opacity:1;transform:translate(135px,110px)}50%{opacity:1;transform:translate(135px,-40px)}65%{opacity:1;transform:translate(185px,-40px)}90%{opacity:1;transform:translate(185px,110px)}100%{opacity:0;transform:translate(185px,110px)}}
+#bg{z-index:-1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}figure,figure:nth-child(even){opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+<canvas id="bg"></canvas><canvas id="fx"></canvas>
+<div id="gate"><h2>A surprise for my dear son</h2><button id="open">Open your gift</button></div>
+<section>
+  <div class="age">25</div>
+  <h1>Happy 25th Birthday, my dear son</h1>
+  <p id="msg"></p>
+</section>
+<main class="photos" id="photos"></main>
+<section>
+  <h2 id="wish">Make a wish</h2>
+  <svg id="cake" viewBox="0 0 320 300" role="img" aria-label="Birthday cake with candles">
+<defs>
+<linearGradient id="cream"><stop stop-color="#c98a9d"/><stop offset=".35" stop-color="#fff0f3"/><stop offset="1" stop-color="#b46f87"/></linearGradient>
+<radialGradient id="choc" cx=".4" cy=".35"><stop stop-color="#8a4b2c"/><stop offset="1" stop-color="#3d1c10"/></radialGradient>
+<linearGradient id="sponge" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#e8b765"/><stop offset=".3" stop-color="#fff3e0"/><stop offset=".4" stop-color="#d99f4e"/><stop offset=".65" stop-color="#d99f4e"/><stop offset=".65" stop-color="#b0243f"/><stop offset=".72" stop-color="#e8b765"/></linearGradient>
+<linearGradient id="wax"><stop stop-color="#2aa9d8"/><stop offset=".4" stop-color="#d8f8ff"/><stop offset="1" stop-color="#1b6f99"/></linearGradient>
+<radialGradient id="fire" cy=".75"><stop stop-color="#fff"/><stop offset=".4" stop-color="#ffe066"/><stop offset="1" stop-color="#ff5a00"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#ffb347" stop-opacity=".6"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+<clipPath id="wedge"><path d="M160 140L185 167V267Q160 270 135 267V167Z"/></clipPath>
+<g id="body"><path d="M60 140V240A100 28 0 0 0 260 240V140Z" fill="url(#cream)"/>
+<ellipse cx="160" cy="140" rx="100" ry="28" fill="url(#choc)"/>
+<path d="M60 140A100 28 0 0 0 260 140V158q-7 12-13 0v10q-9 25-18 4q-8-8-15 1v14q-10 20-19 0q-10-12-20 2v4q-10 16-20 0q-9-9-18 0v18q-10 18-20-1q-7-14-18-7q-8 20-17 0v-15q-9-7-12 3q-8 8-10-6Z" fill="#4a2314"/>
+<path d="M62 232q98 52 196 0" fill="none" stroke="#fff6f8" stroke-width="11" stroke-linecap="round" stroke-dasharray="1 13"/></g>
+</defs>
+<ellipse cx="160" cy="255" rx="145" ry="38" fill="#cfd6ea"/><ellipse cx="160" cy="250" rx="135" ry="33" fill="#f7f8ff"/>
+<use href="#body"/>
+<g id="hole"><path d="M135 167L160 140V240L135 267Z" fill="url(#sponge)"/><path d="M185 167L160 140V240L185 267Z" fill="url(#sponge)"/><path d="M160 140V240" stroke="#7a4a20" stroke-width="2"/></g>
+<g id="piece"><path class="side" d="M135 167L118 150V246L135 267Z" fill="url(#sponge)"/><g clip-path="url(#wedge)"><use href="#body"/></g></g>
+<g transform="translate(100 135)"><rect x="-4" y="-44" width="8" height="44" rx="2" fill="url(#wax)"/><path d="M0-44v-6" stroke="#333" stroke-width="2"/><g class="lit"><circle cy="-60" r="20" fill="url(#halo)"/><path class="flame" d="M0-76C10-62 8-49 0-49S-10-62 0-76Z" fill="url(#fire)"/></g><path class="smoke" d="M0-52c-10-10 10-18 0-30s6-18 0-28"/></g><g transform="translate(128 150)"><rect x="-4" y="-44" width="8" height="44" rx="2" fill="url(#wax)"/><path d="M0-44v-6" stroke="#333" stroke-width="2"/><g class="lit"><circle cy="-60" r="20" fill="url(#halo)"/><path class="flame" d="M0-76C10-62 8-49 0-49S-10-62 0-76Z" fill="url(#fire)"/></g><path class="smoke" d="M0-52c-10-10 10-18 0-30s6-18 0-28"/></g><g transform="translate(160 130)"><rect x="-4" y="-44" width="8" height="44" rx="2" fill="url(#wax)"/><path d="M0-44v-6" stroke="#333" stroke-width="2"/><g class="lit"><circle cy="-60" r="20" fill="url(#halo)"/><path class="flame" d="M0-76C10-62 8-49 0-49S-10-62 0-76Z" fill="url(#fire)"/></g><path class="smoke" d="M0-52c-10-10 10-18 0-30s6-18 0-28"/></g><g transform="translate(192 150)"><rect x="-4" y="-44" width="8" height="44" rx="2" fill="url(#wax)"/><path d="M0-44v-6" stroke="#333" stroke-width="2"/><g class="lit"><circle cy="-60" r="20" fill="url(#halo)"/><path class="flame" d="M0-76C10-62 8-49 0-49S-10-62 0-76Z" fill="url(#fire)"/></g><path class="smoke" d="M0-52c-10-10 10-18 0-30s6-18 0-28"/></g><g transform="translate(220 135)"><rect x="-4" y="-44" width="8" height="44" rx="2" fill="url(#wax)"/><path d="M0-44v-6" stroke="#333" stroke-width="2"/><g class="lit"><circle cy="-60" r="20" fill="url(#halo)"/><path class="flame" d="M0-76C10-62 8-49 0-49S-10-62 0-76Z" fill="url(#fire)"/></g><path class="smoke" d="M0-52c-10-10 10-18 0-30s6-18 0-28"/></g>
+<g id="knife"><path d="M-4 0H8V105L-4 85Z" fill="#e6edf7" stroke="#8d9ab5"/><rect x="-6" y="-55" width="16" height="56" rx="7" fill="#3b2418"/></g>
+</svg>
+  <button id="blow">Blow into the mic</button>
+  <button id="tap">Or tap to blow them out</button>
+  <button id="slice" hidden>Cut the cake</button>
+</section>
+<script>
+const captions=[
+"The day our world became brighter.",
+"That giggle could light up the whole house.",
+"One candle, one cake and a whole lot of joy.",
+"Dancing through life before you could even spell it.",
+"Safe in our arms, and always in our hearts.",
+"A sweet smile that still warms our hearts.",
+"Tie straight, shoes shining and ready to take on the world.",
+"Growing taller, sharper and more confident every day.",
+"Walking into your future with your head held high.",
+"Your success is our proudest blessing.",
+"Aim high, my son, because the sky is only the beginning."];
+const message="From a little boy to a strong young man, may your life be full of happiness, good health & success.";
+const $=id=>document.getElementById(id);
+captions.forEach((c,i)=>{
+  $("photos").insertAdjacentHTML("beforeend",`<figure tabindex="0"><img src="photos/${i+1}.jpeg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`);
+});
+const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.15});
+document.querySelectorAll("figure").forEach(f=>{seen.observe(f);f.onclick=()=>burst(innerWidth/2,innerHeight/2,50)});
+
+const cv=$("fx"),x=cv.getContext("2d"),colors=["#4ee6ff","#ff5fc8","#ffd166","#a98bff"];
+let parts=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+size();addEventListener("resize",size);
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=()=>colors[Math.random()*4|0];
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function burst(px,py,n){if(calm)return;for(let i=0;i<n;i++){const a=rnd(0,6.28),s=rnd(2,8);parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,c:pick(),life:rnd(50,110)})}}
+const bg=$("bg"),g=bg.getContext("2d");
+function sizeBg(){bg.width=innerWidth;bg.height=innerHeight}
+sizeBg();addEventListener("resize",sizeBg);
+const balloons=Array.from({length:12},(_,i)=>({x:rnd(.02,.98),y:rnd(0,1.2),r:14+i*1.8,h:[190,325,42,262][i%4]}));
+function balloon(b,t){
+  const r=b.r,sway=Math.sin(t/1200+b.r);
+  g.save();g.translate(b.x*bg.width+sway*14,b.y*bg.height);g.rotate(sway*.08);
+  const f=g.createRadialGradient(-r*.35,-r*.5,r*.1,0,0,r*1.4);
+  f.addColorStop(0,`hsl(${b.h} 100% 88%)`);f.addColorStop(.35,`hsl(${b.h} 90% 62%)`);f.addColorStop(1,`hsl(${b.h} 80% 30%)`);
+  g.fillStyle=f;g.globalAlpha=.88;g.beginPath();g.moveTo(0,r*1.25);
+  g.bezierCurveTo(-r*.6,r,-r,r*.45,-r,-r*.15);g.bezierCurveTo(-r,-r*1.55,r,-r*1.55,r,-r*.15);g.bezierCurveTo(r,r*.45,r*.6,r,0,r*1.25);g.fill();
+  g.beginPath();g.moveTo(0,r*1.23);g.lineTo(-r*.14,r*1.43);g.lineTo(r*.14,r*1.43);g.fill();
+  g.fillStyle="#fff";g.globalAlpha=.45;g.beginPath();g.ellipse(-r*.42,-r*.6,r*.14,r*.3,.6,0,7);g.fill();
+  g.strokeStyle="#ddd";g.beginPath();g.moveTo(0,r*1.43);g.bezierCurveTo(r*(.5+sway*.3),r*2.1,-r*.5,r*2.8,sway*r*.4,r*3.7);g.stroke();
+  g.restore();
+}
+(function draw(t=0){
+  g.clearRect(0,0,bg.width,bg.height);
+  balloons.forEach(b=>{if(!calm){b.y-=b.r*.00004;if(b.y<-.2)b.y=1.15}balloon(b,calm?0:t)});
+  x.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.life-->0);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.98;x.globalAlpha=Math.min(1,p.life/40);x.fillStyle=p.c;x.fillRect(p.x,p.y,6,6)});
+  requestAnimationFrame(draw);
+})();
+
+function song(){
+  const ac=new (window.AudioContext||window.webkitAudioContext)();
+  const G=392,A=440,B=494,C=523,D=587,E=659,F=698,H=784;
+  const notes=[[G,.75],[G,.25],[A,1],[G,1],[C,1],[B,2],[G,.75],[G,.25],[A,1],[G,1],[D,1],[C,2],[G,.75],[G,.25],[H,1],[E,1],[C,1],[B,1],[A,2],[F,.75],[F,.25],[E,1],[C,1],[D,1],[C,2]];
+  let t=ac.currentTime+.3;
+  notes.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d*.45);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*.5);t+=d*.5});
+}
+function type(i=0){$("msg").textContent=message.slice(0,i);if(i<message.length)setTimeout(type,45,i+1)}
+$("open").onclick=()=>{$("gate").classList.add("off");document.body.classList.remove("locked");burst(innerWidth/2,innerHeight/2,200);type();song()};
+let done=false,mic;
+function blowOut(){
+  if(done)return;done=true;
+  if(mic)mic.getTracks().forEach(t=>t.stop());
+  $("cake").classList.add("out");$("wish").textContent="May all your wishes come true!";
+  $("blow").hidden=$("tap").hidden=true;
+  setTimeout(()=>{$("slice").hidden=false;song();for(let i=0;i<6;i++)setTimeout(()=>burst(rnd(.15,.85)*innerWidth,rnd(.15,.5)*innerHeight,80),i*450)},900);
+}
+$("tap").onclick=blowOut;
+$("blow").onclick=async()=>{
+  try{
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    mic=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:false,autoGainControl:false}});
+    if(done){mic.getTracks().forEach(t=>t.stop());return}
+    const an=ac.createAnalyser();ac.createMediaStreamSource(mic).connect(an);
+    const d=new Uint8Array(an.fftSize);let loud=0;
+    $("blow").textContent="Now blow!";
+    (function listen(){
+      if(done)return;
+      an.getByteTimeDomainData(d);
+      const level=Math.sqrt(d.reduce((a,v)=>a+(v-128)**2,0)/d.length);
+      loud=level>25?loud+1:0;
+      loud>8?blowOut():requestAnimationFrame(listen);
+    })();
+  }catch(e){$("blow").textContent="Mic not available, tap below"}
+};
+$("slice").onclick=()=>{
+  $("slice").hidden=true;$("knife").classList.add("go");
+  setTimeout(()=>{$("cake").classList.add("cut");const b=$("cake").getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2,140);$("wish").textContent="Cake time! Happy 25th, son!"},2100);
+};
+</script>
+</body>
+</html>
